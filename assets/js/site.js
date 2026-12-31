@@ -1,3 +1,8 @@
+const interactionStyles = document.createElement('link');
+interactionStyles.rel = 'stylesheet';
+interactionStyles.href = new URL('../css/interactions.css', document.currentScript.src).href;
+document.head.append(interactionStyles);
+
 document.addEventListener('DOMContentLoaded', () => {
     const stories = {
         'slow-mornings-better-days': {
@@ -173,6 +178,151 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const emailLink = document.querySelector('.article-share a[aria-label="Email this story"]');
         if (emailLink) emailLink.href = `mailto:?subject=${encodeURIComponent(story.title)}&body=${encodeURIComponent(window.location.href)}`;
+
+        const commentStorageKey = 'sunday-journal-comments-v1';
+        const commentSeeds = [
+            { id: 'ella-morning', storySlug: 'slow-mornings-better-days', name: 'Ella Rivers', body: 'This felt like a little permission slip to start the day without rushing. I made my coffee by the window this morning and it really did feel different. Thank you for this lovely reminder.', date: '2 hours ago' },
+            { id: 'jamie-home', storySlug: 'spaces-that-feel-like-home', name: 'Jamie Chen', body: 'I’ve been trying to make our new place feel less like a catalog and more like us. The idea of letting a room grow around the pieces we already love is exactly what I needed to hear.', date: 'Yesterday' },
+            { id: 'alex-weekend', storySlug: 'weekend-table-for-everyone', name: 'Alex Morgan', body: 'Making this for friends this weekend. The “one more chair” part got me — we’ve got room for one more.', date: '2 days ago' },
+            { id: 'riley-walk', storySlug: 'walk-without-a-destination', name: 'Riley Park', body: 'I took the headphones off for my walk today. I had forgotten how many small things there are to notice.', date: '3 days ago' }
+        ];
+        let comments = [];
+        try {
+            const savedComments = JSON.parse(window.localStorage.getItem(commentStorageKey));
+            comments = Array.isArray(savedComments) ? savedComments : [];
+        } catch {
+            comments = [];
+        }
+        commentSeeds.forEach((seed) => {
+            if (!comments.some((comment) => comment.id === seed.id)) comments.push({ ...seed, status: 'published' });
+        });
+        const saveComments = () => {
+            try {
+                window.localStorage.setItem(commentStorageKey, JSON.stringify(comments));
+            } catch {
+                feedback.textContent = 'Your note is shown for this visit, but this browser blocked local preview storage.';
+            }
+        };
+
+        const section = document.createElement('section');
+        section.className = 'article-comments container';
+        section.id = 'article-comments';
+        const heading = document.createElement('div');
+        heading.className = 'article-comments-heading';
+        const headingCopy = document.createElement('div');
+        const eyebrow = document.createElement('span');
+        eyebrow.className = 'eyebrow';
+        eyebrow.textContent = 'A LITTLE CONVERSATION';
+        const title = document.createElement('h2');
+        title.textContent = 'Reader notes';
+        headingCopy.append(eyebrow, title);
+        const count = document.createElement('span');
+        count.className = 'article-comment-count';
+        heading.append(headingCopy, count);
+        const list = document.createElement('div');
+        list.className = 'article-comment-list';
+        list.setAttribute('aria-live', 'polite');
+        const form = document.createElement('form');
+        form.className = 'article-comment-form';
+        const formHeading = document.createElement('h3');
+        formHeading.textContent = 'Leave a note';
+        const nameLabel = document.createElement('label');
+        nameLabel.htmlFor = 'reader-comment-name';
+        nameLabel.textContent = 'Your name';
+        const nameInput = document.createElement('input');
+        nameInput.id = 'reader-comment-name';
+        nameInput.name = 'name';
+        nameInput.type = 'text';
+        nameInput.autocomplete = 'name';
+        nameInput.required = true;
+        nameInput.placeholder = 'Name';
+        nameLabel.append(nameInput);
+        const bodyLabel = document.createElement('label');
+        bodyLabel.htmlFor = 'reader-comment-body';
+        bodyLabel.textContent = 'Your comment';
+        const bodyInput = document.createElement('textarea');
+        bodyInput.id = 'reader-comment-body';
+        bodyInput.name = 'comment';
+        bodyInput.rows = 5;
+        bodyInput.required = true;
+        bodyInput.placeholder = 'Share a thought about this story...';
+        bodyLabel.append(bodyInput);
+        const submit = document.createElement('button');
+        submit.className = 'btn btn-ink';
+        submit.type = 'submit';
+        submit.innerHTML = 'Post your note <i class="bi bi-arrow-right" aria-hidden="true"></i>';
+        const feedback = document.createElement('p');
+        feedback.className = 'form-feedback';
+        feedback.setAttribute('role', 'status');
+        feedback.setAttribute('aria-live', 'polite');
+        const formNote = document.createElement('small');
+        formNote.textContent = 'Comments in this template preview are saved in this browser only.';
+        form.append(formHeading, nameLabel, bodyLabel, submit, feedback, formNote);
+        section.append(heading, list, form);
+
+        const activeStorySlug = stories[slug] ? slug : 'slow-mornings-better-days';
+        const renderComments = () => {
+            const visibleComments = comments.filter((comment) => comment.storySlug === activeStorySlug && comment.status !== 'hidden');
+            count.textContent = `${visibleComments.length} ${visibleComments.length === 1 ? 'note' : 'notes'}`;
+            list.replaceChildren();
+            if (!visibleComments.length) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.className = 'article-comments-empty';
+                emptyMessage.textContent = 'Be the first to leave a thoughtful note.';
+                list.append(emptyMessage);
+                return;
+            }
+            visibleComments.forEach((comment) => {
+                const card = document.createElement('article');
+                card.className = 'reader-comment';
+                const avatar = document.createElement('span');
+                avatar.className = 'reader-comment-avatar';
+                avatar.setAttribute('aria-hidden', 'true');
+                avatar.textContent = (comment.name || 'R').charAt(0).toUpperCase();
+                const copy = document.createElement('div');
+                copy.className = 'reader-comment-copy';
+                const byline = document.createElement('div');
+                byline.className = 'reader-comment-byline';
+                const author = document.createElement('strong');
+                author.textContent = comment.name || 'Reader';
+                const date = document.createElement('time');
+                date.textContent = comment.date || 'Recently';
+                byline.append(author, date);
+                const text = document.createElement('p');
+                text.textContent = comment.body;
+                copy.append(byline, text);
+                if (comment.reply) {
+                    const reply = document.createElement('div');
+                    reply.className = 'reader-comment-reply';
+                    const replyLabel = document.createElement('strong');
+                    replyLabel.textContent = 'A note from the editor';
+                    const replyText = document.createElement('p');
+                    replyText.textContent = comment.reply;
+                    reply.append(replyLabel, replyText);
+                    copy.append(reply);
+                }
+                card.append(avatar, copy);
+                list.append(card);
+            });
+        };
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            comments.push({
+                id: `reader-${Date.now()}`,
+                storySlug: activeStorySlug,
+                name: nameInput.value.trim(),
+                body: bodyInput.value.trim(),
+                date: 'Just now',
+                status: 'published'
+            });
+            saveComments();
+            renderComments();
+            form.reset();
+            if (!feedback.textContent) feedback.textContent = 'Your note has been added to this browser preview.';
+        });
+        article.closest('article').after(section);
+        renderComments();
     }
 
     document.querySelectorAll('.demo-form').forEach((form) => {

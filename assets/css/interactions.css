@@ -1,0 +1,236 @@
+.admin-action-menu {
+    position: fixed;
+    z-index: 1200;
+    min-width: 178px;
+    padding: 6px;
+    border: 1px solid #e9e9e2;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(35, 44, 37, .16);
+}
+
+.admin-action-menu-item {
+    display: block;
+    width: 100%;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #29312b;
+    font: 500 13px 'DM Sans', Arial, sans-serif;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.admin-action-menu-item:hover,
+.admin-action-menu-item:focus-visible {
+    outline: none;
+    background: #f1f3ed;
+    color: #29312b;
+}
+
+.comment-reply-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid #e9e9e2;
+    border-radius: 7px;
+    background: #fbfbf8;
+}
+
+.comment-reply-form[hidden] {
+    display: none;
+}
+
+.comment-reply-form label,
+.article-comment-form label {
+    display: grid;
+    gap: 7px;
+    color: #50584f;
+    font: 600 12px 'DM Sans', Arial, sans-serif;
+}
+
+.comment-reply-form textarea,
+.article-comment-form input,
+.article-comment-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dcded6;
+    border-radius: 5px;
+    background: #fff;
+    color: #29312b;
+    font: 400 14px 'DM Sans', Arial, sans-serif;
+}
+
+.comment-reply-form textarea:focus,
+.article-comment-form input:focus,
+.article-comment-form textarea:focus {
+    outline: 2px solid #9cac95;
+    outline-offset: 1px;
+}
+
+.reply-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+}
+
+.admin-comment-reply {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-left: 2px solid #87977d;
+    background: #f4f6f1;
+    color: #50584f;
+    font-size: 13px;
+}
+
+.comment-hidden .comment-content {
+    opacity: .58;
+}
+
+.article-comments.container {
+    max-width: 780px;
+    margin: 58px auto 76px;
+    padding: 38px 28px 34px;
+    border-top: 1px solid #e7e5df;
+}
+
+.article-comments-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.article-comments-heading h2 {
+    margin: 8px 0 0;
+    color: #252c26;
+    font: 600 32px/1.2 'Playfair Display', Georgia, serif;
+}
+
+.article-comment-count {
+    padding-bottom: 4px;
+    color: #777d74;
+    font: 500 12px 'DM Sans', Arial, sans-serif;
+}
+
+.article-comment-list {
+    display: grid;
+    gap: 20px;
+}
+
+.reader-comment {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 13px;
+}
+
+.reader-comment-avatar {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e7ede3;
+    color: #53644f;
+    font: 600 14px 'DM Sans', Arial, sans-serif;
+}
+
+.reader-comment:nth-child(3n + 2) .reader-comment-avatar {
+    background: #f5e8df;
+    color: #9c624e;
+}
+
+.reader-comment:nth-child(3n) .reader-comment-avatar {
+    background: #ece9f2;
+    color: #6b617c;
+}
+
+.reader-comment-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin: 1px 0 6px;
+    color: #29312b;
+    font: 500 13px 'DM Sans', Arial, sans-serif;
+}
+
+.reader-comment-byline time {
+    color: #858980;
+    font-size: 11px;
+}
+
+.reader-comment-copy > p,
+.reader-comment-reply p {
+    margin: 0;
+    color: #656b63;
+    font: 400 13px/1.75 'DM Sans', Arial, sans-serif;
+}
+
+.reader-comment-reply {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-left: 2px solid #87977d;
+    background: #f3f5f0;
+}
+
+.reader-comment-reply strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #4f5b4b;
+    font: 600 11px 'DM Sans', Arial, sans-serif;
+}
+
+.article-comments-empty {
+    color: #777d74;
+    font: 400 13px 'DM Sans', Arial, sans-serif;
+}
+
+.article-comment-form {
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+    padding: 22px;
+    border-radius: 6px;
+    background: #f5f5f0;
+}
+
+.article-comment-form h3 {
+    margin: 0 0 2px;
+    color: #252c26;
+    font: 600 23px 'Playfair Display', Georgia, serif;
+}
+
+.article-comment-form .btn {
+    justify-self: start;
+}
+
+.article-comment-form .form-feedback {
+    margin: 0;
+    color: #647960;
+    font: 500 12px 'DM Sans', Arial, sans-serif;
+}
+
+.article-comment-form small {
+    color: #858980;
+    font: 400 11px/1.5 'DM Sans', Arial, sans-serif;
+}
+
+@media (max-width: 575px) {
+    .article-comments.container {
+        margin: 38px auto 52px;
+        padding: 28px 20px;
+    }
+
+    .article-comments-heading h2 {
+        font-size: 27px;
+    }
+
+    .article-comment-form {
+        padding: 17px;
+    }
+}
